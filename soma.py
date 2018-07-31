@@ -1,6 +1,6 @@
-from receptor import Receptor
+from synapse import Synapse
 from dendrite import Dendrite
 
 class Soma:
-	receptors = []
+	synapses = []
 	dendrites = []

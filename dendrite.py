@@ -1,3 +1,5 @@
+from synapse import Synapse
+
 class Dendrite:
-	receptors = []
+	synapses = []
 	dendrites = []

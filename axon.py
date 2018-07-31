@@ -1,6 +1,9 @@
 from random import randint
 
+from axonterminal import AxonTerminal
+
 class Axon:
+	axonTerminal = AxonTerminal()
 	myelin = True
 	diameter = 0.001 # in millimiter
 	length = 100
