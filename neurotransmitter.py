@@ -1,0 +1,3 @@
+class Neurotransmitter:
+	type = "glutamate"
+	

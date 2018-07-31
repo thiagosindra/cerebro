@@ -1,0 +1,3 @@
+class Dendrite:
+	receptors = []
+	dendrites = []
