@@ -1,3 +1,2 @@
 class Neurotransmitter:
-	type = "glutamate"
-	
+    type = 'glutamate'
