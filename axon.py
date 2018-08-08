@@ -1,9 +1,14 @@
 from random import randint
 
 from axonterminal import AxonTerminal
+from potentialcontroller import PotentialController
 
 class Axon:
-    axonTerminal = AxonTerminal()
+    axon_terminal = AxonTerminal()
+    resting_potential = PotentialController().resting_potential()
+    axon_hillock_potential = resting_potential
+    threshold_potential = -40
+
     myelin = True
     diameter = 0.001 # in millimiter
     length = 100
@@ -23,3 +28,7 @@ class Axon:
             self.length = length
         else:
             self.length = randint(10, 1000)
+
+    def action_potential(self, psp):
+        if psp < self.threshold_potential:
+            print("ACTION POTENTIAL TRIGGERED")

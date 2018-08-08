@@ -7,5 +7,5 @@ class Neuron:
     axon = Axon
 
     def __init__(self):
-        self.soma = Soma()
+        self.soma = Soma(self)
         self.axon = Axon()

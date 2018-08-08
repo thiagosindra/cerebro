@@ -27,7 +27,8 @@ class Receptor:
             return self.activate_metabotropic_receptor()
 
     def activate_ionotropic_receptor(self):
-        return 1000
+        self.bound_ligand_type = "neurtransmitter"
+        return
     
     def activate_metabotropic_receptor(self):
-        return 1000
+        return
