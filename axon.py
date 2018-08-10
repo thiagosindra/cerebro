@@ -2,10 +2,12 @@ from random import randint
 
 from axonterminal import AxonTerminal
 from potentialcontroller import PotentialController
+import extracellularspace
+import neuron
 
 class Axon:
-    axon_terminal = AxonTerminal()
-    resting_potential = PotentialController().resting_potential()
+    axon_terminal = AxonTerminal
+    resting_potential = PotentialController.resting_potential
     axon_hillock_potential = resting_potential
     threshold_potential = -40
 
@@ -14,6 +16,7 @@ class Axon:
     length = 100
     
     def __init__(self, myelin=None, diameter=None, length=None):
+        self.axon_terminal = AxonTerminal()
         if myelin is not None:
             self.myelin = myelin
         else:
@@ -29,6 +32,13 @@ class Axon:
         else:
             self.length = randint(10, 1000)
 
-    def action_potential(self, psp):
-        if psp < self.threshold_potential:
-            print("ACTION POTENTIAL TRIGGERED")
+    def action_potential(self, psp=None):
+        if psp is None or psp >= self.threshold_potential:
+            if psp is not None:
+                print("ACTION POTENTIAL TRIGGERED")
+            if self.axon_terminal.synapse is not None:
+                self.axon_terminal.synapse.activate()                
+    
+    def grow(self):
+        postsynaptic_neuron = extracellularspace.ExtraCellularSpace().available_neuron()
+        self.axon_terminal.form_synapse(postsynaptic_neuron.soma, None)

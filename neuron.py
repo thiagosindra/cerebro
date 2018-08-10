@@ -1,11 +1,17 @@
-from soma import Soma
-from axon import Axon
+import soma
+import axon
 
 class Neuron:
     type = "pyramidal"
-    soma = Soma 
-    axon = Axon
+    soma# = soma.Soma 
+    axon# = axon.Axon
 
     def __init__(self):
-        self.soma = Soma(self)
-        self.axon = Axon()
+        self.soma = soma.Soma(self)
+        self.axon = axon.Axon()
+
+    def develop_connection(self):
+        self.axon.grow()
+
+    def fire(self):
+        self.axon.action_potential()

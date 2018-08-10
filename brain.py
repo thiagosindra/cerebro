@@ -1,8 +1,19 @@
-#from neuron import Neuron
-from potentialcontroller import PotentialController
+from neuron import Neuron
 
-#neuron = Neuron()
-ion_c = PotentialController()
+neuron = Neuron()
+neuron.develop_connection()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
+neuron.fire()
 
 #print("This neuron is {}".format(neuron.type))
 
