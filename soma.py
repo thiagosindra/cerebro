@@ -14,4 +14,4 @@ class Soma:
 
     def apply_voltage_change(self, voltage_change):
         self.voltage_change += voltage_change
-        self.parent_neuron.axon.action_potential(PotentialController.resting_potential - self.voltage_change)
+        self.parent_neuron.axon.action_potential(self.parent_neuron.id, PotentialController.resting_potential + self.voltage_change)

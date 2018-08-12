@@ -14,11 +14,11 @@ class PotentialController:
     cl_i = 4 # Cl concentration inside the cell during resting potential
     cl_o = 103 # Cl concentration outside the cell during resting potential
     pcl = 0.45  # Cl permeability during membrane resting potential
-    ca_ratio = 0.0002 # 1μM / 5mM
+    ca_ratio = 0.0002 # 1microM / 5mM
     ca_i = 0.001 # Ca concentration inside the cell during resting potential
     ca_o = 5 # Ca concentration outside the cell during resting potential
     resting_potential = -70#calculate_resting_potential()
-
+    
     def __init__(self):
         # change_in_na = 0.2
         # print("Resting potential: {}".format(self.resting_potential) )

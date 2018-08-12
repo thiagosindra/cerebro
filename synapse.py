@@ -37,7 +37,7 @@ class Synapse:
         na_change = 0
         if self.active_receptors > 0:
             na_change = self.total_receptors / self.active_receptors
-            na_change /= 1
+            na_change /= 10
         # i = 0
         # active_receptors = 0
         # while self.neurotransmitters_in_cleft > 0 and i < len(self.receptors)-1:

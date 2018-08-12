@@ -32,12 +32,14 @@ class Axon:
         else:
             self.length = randint(10, 1000)
 
-    def action_potential(self, psp=None):
+    def action_potential(self, neuron_id, psp=None):
+        if psp is not None:
+            print("Trying to trigger AP on {} with psp {}".format(neuron_id, psp))
         if psp is None or psp >= self.threshold_potential:
             if psp is not None:
                 print("ACTION POTENTIAL TRIGGERED")
             if self.axon_terminal.synapse is not None:
-                self.axon_terminal.synapse.activate()                
+                self.axon_terminal.synapse.activate()
     
     def grow(self):
         postsynaptic_neuron = extracellularspace.ExtraCellularSpace().available_neuron()
