@@ -4,6 +4,7 @@
 from threading import Timer
 
 import potentialcontroller
+import logger
 
 class Soma:
     #synapses = []
@@ -20,11 +21,11 @@ class Soma:
         self.dissipate_potential(voltage_change)
 
     def dissipate_potential(self, voltage_to_dissipate):
-        dissipate_timer = Timer(voltage_to_dissipate/10, self.reduce_voltage_change, [voltage_to_dissipate, voltage_to_dissipate/100])
+        dissipate_timer = Timer(voltage_to_dissipate/80, self.reduce_voltage_change, [voltage_to_dissipate, voltage_to_dissipate/100])
         dissipate_timer.start()
     
     def reduce_voltage_change(self, voltage_to_dissipate, interval):
-        print("dissipated {} after {} seconds".format(voltage_to_dissipate, interval))
+        logger.log("dissipated {} after {} seconds".format(voltage_to_dissipate, interval))
         self.voltage_change -= voltage_to_dissipate
         if self.voltage_change < 0:
             self.voltage_change = 0

@@ -4,6 +4,7 @@ from axonterminal import AxonTerminal
 from potentialcontroller import PotentialController
 import extracellularspace
 import neuron
+import logger
 
 class Axon:
     axon_terminal = AxonTerminal
@@ -34,7 +35,7 @@ class Axon:
 
     def action_potential(self, neuron_id, psp=None):
         if psp is not None:
-            print("Trying to trigger AP on {} with psp {}".format(neuron_id, psp))
+            logger.log("Trying to trigger AP on {} with psp {}".format(neuron_id, psp))
         if psp is None or psp >= self.threshold_potential:
             if psp is not None:
                 print("ACTION POTENTIAL TRIGGERED")

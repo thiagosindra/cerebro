@@ -3,6 +3,7 @@ from threading import Timer
 # from receptor import Receptor
 from potentialcontroller import PotentialController
 from soma import Soma
+import logger
 
 class Synapse:
     #receptors = [Receptor] * 1000
@@ -46,7 +47,7 @@ class Synapse:
 
         timer_clear_receptor = Timer(0.2, self.clear_receptors, [receptors_available])
         timer_clear_receptor.start()
-        print("receptors active: {} and available: {}".format(self.active_receptors, receptors_available))
+        logger.log("receptors active: {} and available: {}".format(self.active_receptors, receptors_available))
 
         # i = 0
         # active_receptors = 0
@@ -80,7 +81,7 @@ class Synapse:
         self.neurotransmitters_in_cleft = 0
 
     def clear_receptors(self, receptors_to_enable):
-        print("clearing: {}".format(receptors_to_enable))
+        logger.log("clearing: {}".format(receptors_to_enable))
         self.active_receptors -= receptors_to_enable
         if self.active_receptors < 0:
             self.active_receptors = 0
