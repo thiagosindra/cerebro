@@ -1,40 +1,10 @@
-from neuron import Neuron
+import timeutils
 
-neuron = Neuron()
-neuron.develop_connection()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
-neuron.fire()
+import neuron
 
-#print("This neuron is {}".format(neuron.type))
-
-#print("The axon's diameter is {} Micrometers and it does{} have myelin.".format(neuron.axon.diameter*1000, "" if neuron.axon.myelin else " not"))
+brain_neuron = neuron.Neuron()
+brain_neuron.develop_connection()
+try:
+    timeutils.set_interval(brain_neuron.fire, 0.1)
+except KeyboardInterrupt:
+    pass

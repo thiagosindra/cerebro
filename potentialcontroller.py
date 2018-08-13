@@ -36,4 +36,5 @@ class PotentialController:
         return self.goldman_equation(self.pk, self.k_i, self.k_o, self.pna+na_change, self.na_i, self.na_o, self.pcl+cl_change, self.cl_i, self.cl_o)
     
     def change_in_potential(self, na_change=0, cl_change=0):
-        return self.postsynaptic_potential(na_change, cl_change) - self.resting_potential
+        change_in_potential = self.postsynaptic_potential(na_change, cl_change) - self.resting_potential
+        return change_in_potential

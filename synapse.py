@@ -1,4 +1,3 @@
-import timeutils
 from threading import Timer
 
 # from receptor import Receptor
@@ -31,13 +30,24 @@ class Synapse:
         postsynaptic_connection = self.postsynaptic_soma if self.postsynaptic_soma is not None else self.postsynaptic_dendrite
         if postsynaptic_connection is None:
             return
-        self.active_receptors += self.neurotransmitters_in_cleft
+
+        receptors_available = self.total_receptors - self.active_receptors
+        if receptors_available > self.neurotransmitters_in_cleft:
+            receptors_available = self.neurotransmitters_in_cleft
+
+        self.active_receptors += receptors_available
         if self.active_receptors > self.total_receptors:
             self.active_receptors = self.total_receptors
-        na_change = 0
-        if self.active_receptors > 0:
-            na_change = self.total_receptors / self.active_receptors
-            na_change /= 10
+        
+        na_change = 0.0
+        if receptors_available > 0:
+            na_change = self.total_receptors / receptors_available
+            na_change /= 10.0
+
+        timer_clear_receptor = Timer(0.2, self.clear_receptors, [receptors_available])
+        timer_clear_receptor.start()
+        print("receptors active: {} and available: {}".format(self.active_receptors, receptors_available))
+
         # i = 0
         # active_receptors = 0
         # while self.neurotransmitters_in_cleft > 0 and i < len(self.receptors)-1:
@@ -54,11 +64,12 @@ class Synapse:
         potential_change = self.potential_controller.change_in_potential(na_change)
         postsynaptic_connection.apply_voltage_change(potential_change)
         #timeutils.set_interval(self.remove_from_cleft, 1)
-        self.remove_from_cleft()
-        #Timer(0, self.remove_from_cleft)
+        #self.remove_from_cleft()
+        timer_remove_from_cleft = Timer(0.1, self.remove_from_cleft)
+        timer_remove_from_cleft.start()
         #timeutils.set_interval(self.clear_receptors, 2)
-        self.clear_receptors()
-        #Timer(0, self.clear_receptors)
+        #self.clear_receptors()
+        # Timer(2, self.clear_receptors)
 
     def remove_from_cleft(self):
         """ removes neurotransmitters from synaptic cleft
@@ -68,5 +79,8 @@ class Synapse:
         self.presynaptic_axon_terminal.reuptake(self.neurotransmitters_in_cleft)
         self.neurotransmitters_in_cleft = 0
 
-    def clear_receptors(self):
-        self.active_receptors = 0
+    def clear_receptors(self, receptors_to_enable):
+        print("clearing: {}".format(receptors_to_enable))
+        self.active_receptors -= receptors_to_enable
+        if self.active_receptors < 0:
+            self.active_receptors = 0
