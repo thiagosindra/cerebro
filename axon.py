@@ -11,13 +11,15 @@ class Axon:
     resting_potential = PotentialController.resting_potential
     axon_hillock_potential = resting_potential
     threshold_potential = -40
+    parent_neuron = None
 
     myelin = True
     diameter = 0.001 # in millimiter
     length = 100
     
-    def __init__(self, myelin=None, diameter=None, length=None):
-        self.axon_terminal = AxonTerminal()
+    def __init__(self, parent_neuron, myelin=None, diameter=None, length=None):
+        self.axon_terminal = AxonTerminal(self)
+        self.parent_neuron = parent_neuron
         if myelin is not None:
             self.myelin = myelin
         else:
@@ -38,7 +40,7 @@ class Axon:
             logger.log("Trying to trigger AP on {} with psp {}".format(neuron_id, psp))
         if psp is None or psp >= self.threshold_potential:
             if psp is not None:
-                print("ACTION POTENTIAL TRIGGERED")
+                print("\nACTION POTENTIAL TRIGGERED by neuron {}\n".format(self.parent_neuron.id))
             if self.axon_terminal.synapse is not None:
                 self.axon_terminal.synapse.activate()
     

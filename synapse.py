@@ -20,6 +20,7 @@ class Synapse:
         self.presynaptic_axon_terminal = presynaptic_axon_terminal
         self.postsynaptic_soma = postsynaptic_soma
         self.postsynaptic_dendrite = postsynaptic_dendrite
+        logger.log("creating synapse between {} and {}".format(presynaptic_axon_terminal.axon.parent_neuron.id, postsynaptic_soma.parent_neuron.id))
         # for i in range(0, 999):
         #     self.receptors[i] = Receptor(postsynaptic_dendrite, postsynaptic_soma, 'ionotropic')
     

@@ -7,6 +7,7 @@ from synapse import Synapse
 class AxonTerminal:
     # vesicles = [Vesicle] * 1000 #[Neurotransmitter() for x in range(1,1000)]
     synapse = None
+    axon = None
     total_vesicles = 1000
     vesicles_docked = 0
     max_vesicles_docked = 100
@@ -16,8 +17,9 @@ class AxonTerminal:
     avg_neuro_material = 1000000000 # avg amount of material available for synthesizing neurotransmitters
     neuro_material_available = 1000000000 # number of neurotransmitters that can be synthesized from the material available
 
-    def __init__(self):
+    def __init__(self, axon):
         self.maintain()
+        self.axon = axon
         return
 
     def maintain(self):
