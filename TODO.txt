@@ -1,0 +1,4 @@
+when a synapse is active, go through all other synapses reducing their number of receptors after a few milliseconds
+if another synapse is found active (receptors bound), increase the number of receptors of that synapse
+find a way to save state of synapses with their receptors
+find a way to save synapses and location of neurons

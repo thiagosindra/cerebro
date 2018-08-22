@@ -6,7 +6,7 @@ from synapse import Synapse
 
 class AxonTerminal:
     # vesicles = [Vesicle] * 1000 #[Neurotransmitter() for x in range(1,1000)]
-    synapse = None
+    synapses = None
     axon = None
     total_vesicles = 1000
     vesicles_docked = 0

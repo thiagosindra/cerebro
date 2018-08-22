@@ -4,7 +4,7 @@ import networkx as nx
 import matplotlib.pyplot as plt
  
 # Build a dataframe with 4 connections
-df = pd.DataFrame({ 'from':['A'], 'to':['D']})
+df = pd.DataFrame({ 'from':['A', 'B'], 'to':['C', 'D']})
 df
 df = pd.DataFrame({ 'from':['D'], 'to':['C']})
 df
