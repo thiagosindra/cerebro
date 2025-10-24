@@ -190,10 +190,3 @@ MIT License — feel free to explore or adapt for your own learning or research.
 ## Contact
 
 If this project interests you, you can find more of my work and current research directions on my GitHub profile.
-
-## Further Reading
-
-For more detailed information, see:
-- [Architecture Documentation](architecture.md) - Detailed system design
-- [API Reference](api_reference.md) - Class and method documentation
-- [Usage Examples](examples.md) - Code examples and use cases
