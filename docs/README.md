@@ -1,8 +1,17 @@
-# Cerebro - Biological Neuron Simulator
+# Cerebro
 
-Cerebro is a Python-based biological neuron simulation system that models the behavior of real neurons at a cellular level. This project simulates neuronal networks, synaptic transmission, action potentials, and postsynaptic potentials using biologically accurate mechanisms.
+I created **Cerebro** in 2018 as a personal experiment to learn both **Python** and **neuroscience** at a deeper, mechanistic level.  
+My goal was to build a simulation environment where neurons, synapses, and neurotransmitters could interact in biologically inspired ways — capturing how signals propagate, combine, and influence each other across small networks.
+
+At the time, I was fascinated by how simple electrical and chemical rules could give rise to complex behavior when distributed through many local interactions.  
+Cerebro was my way of translating that curiosity into code.
+
+---
 
 ## Overview
+
+Cerebro was built from scratch in Python, without relying on existing simulators.  
+Even though it was never fully completed, the code outlines a framework for exploring how microscopic events can scale into distributed network dynamics.
 
 This simulator implements a detailed model of biological neurons including:
 
@@ -163,13 +172,24 @@ Based on the TODO.txt, planned features include:
 - networkx (for graph-based network representation)
 - matplotlib (for visualization)
 
+## Further Reading
+
+For more detailed information, see:
+- [Architecture Documentation](architecture.md) - Detailed system design
+- [API Reference](api_reference.md) - Class and method documentation
+- [Usage Examples](examples.md) - Code examples and use cases
+
 ## Contributing
 
 This project was created as an educational tool to understand biological neural networks at a detailed level. Feel free to extend and modify the simulation for your own experiments.
 
 ## License
 
-See repository for license information.
+MIT License — feel free to explore or adapt for your own learning or research.
+
+## Contact
+
+If this project interests you, you can find more of my work and current research directions on my GitHub profile.
 
 ## Further Reading
 
